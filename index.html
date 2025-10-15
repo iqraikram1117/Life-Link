@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medulance - Emergency Medical Services</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #6c757d;
+            --accent-color: #dc3545;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-color);
+        }
+        
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand img {
+            height: 40px;
+        }
+        
+        .hero-section {
+          background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url("https://images.unsplash.com/photo-1551076805-e1869033e561?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGhvc3BpdGFsfGVufDB8fDB8fHww") center/cover no-repeat;
+                color: white;
+                padding: 80px 0;
+                position: relative;
+                overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            padding: 10px 25px;
+            font-weight: 600;
+        }
+        
+        .btn-primary:hover {
+            background-color: #c82333;
+            border-color: #bd2130;
+        }
+        
+        .hero-image {
+            position: relative;
+            z-index: 1;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .feature-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            margin-bottom: 20px;
+            border: none;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        .ambulance-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            border: none;
+        }
+        
+        .ambulance-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .ambulance-img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .ambulance-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+        
+        .price-tag {
+            font-weight: 700;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+        
+        .region-badge {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-top: 5px;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin: 15px;
+        }
+        
+        .testimonial-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 3px solid var(--primary-color);
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-links h5 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h5:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+        }
+        
+        /* Hero Slider */
+        .hero-slider {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 30px;
+        }
+        
+        /* Region Filter */
+        .region-filter {
+            margin-bottom: 30px;
+        }
+        
+        .region-btn {
+            margin: 5px;
+            border-radius: 20px;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 0;
+                text-align: center;
+            }
+            
+            .hero-image {
+                margin-top: 30px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="logo.website/logoo.png" alt="Lifelink Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                        <li class="nav-item">
+                        <a class="nav-link"href="about.html">About Us</a>
+                        </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gallery.html">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ambulances.html">Ambulance Types</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="feedback.html">Feedback</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="sitemap.html">Sitemap</a>
+                    </li>
+                <div class="ms-lg-3 mt-3 mt-lg-0">
+                    <a href="ambulances.html" class="btn btn-primary">Book Now</a>
+                </div>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Emergency Medical Services at Your Fingertips</h1>
+                        <p class="hero-subtitle">Fast, reliable ambulance services when you need them most. Our network of eAmbulances ensures quick response times across regions.</p>
+                        <a href="#" class="btn btn-primary">Book Ambulance Now</a>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <img src="logo.website/ambulance logo.png" alt="Ambulance" class="img-fluid hero-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-card card h-100 p-4 text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Quick Response</h3>
+                        <p>When emergencies strike, LifeLink responds with speed and precision. Our rapid-response teams and smart systems minimize delays and maximize survival. Every second matters—LifeLink ensures help is never out of reach. Swift, reliable, and compassionate care when you need it most.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card card h-100 p-4 text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Advanced Equipment</h3>
+                        <p>LifeLink is equipped with state-of-the-art medical technology for rapid, accurate care. From mobile diagnostics to life-saving tools, we bring the hospital to the patient. Our gear meets global standards—ensuring safety, precision, and reliability. Innovation drives us, excellence defines us.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-card card h-100 p-4 text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <h3>Transparent Pricing</h3>
+                        <p>LifeLink ensures every service comes with upfront, easy-to-understand pricing. No hidden fees, no surprises—just fair rates for quality medical response. We value your trust, so we keep our billing as clear as our commitment. Affordable care begins with transparency.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Ambulances Slider -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title" data-aos="fade-up">Featured Ambulances</h2>
+            
+            <div class="hero-slider" data-aos="zoom-in">
+                <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');">
+                    <div class="slide-content">
+                        <h3>Advanced Life Support Ambulance</h3>
+                        <p>Fully equipped with ICU facilities and trained paramedics</p>
+                        <span class="badge bg-danger">Most Popular</span>
+                    </div>
+                </div>
+                <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1581056771107-24ca5f033842?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');">
+                    <div class="slide-content">
+                        <h3>Neonatal Ambulance</h3>
+                        <p>Specialized transport for newborns with incubator facilities</p>
+                        <span class="badge bg-primary">New</span>
+                    </div>
+                </div>
+                <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');">
+                    <div class="slide-content">
+                        <h3>Basic Life Support Ambulance</h3>
+                        <p>Standard ambulance for non-critical patient transport</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ambulance Catalog -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center section-title" data-aos="fade-up">Our eAmbulance Fleet</h2>
+            
+            <!-- Region Filter -->
+            <div class="region-filter text-center" data-aos="fade-up">
+                <h5 class="mb-3">Browse by Region</h5>
+                <div>
+                    <button class="btn btn-outline-primary region-btn active" data-region="all">All Regions</button>
+                    <button class="btn btn-outline-primary region-btn" data-region="north">North Pakistan</button>
+                    <button class="btn btn-outline-primary region-btn" data-region="south">South Pakistan</button>
+                    <button class="btn btn-outline-primary region-btn" data-region="east">East Pakistan</button>
+                    <button class="btn btn-outline-primary region-btn" data-region="west">West Pakistan</button>
+                </div>
+            </div>
+            
+            <div class="row" id="ambulance-container">
+                <!-- Ambulance cards will be loaded here -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-region="north">
+                    <div class="ambulance-card card">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="ambulance-img" alt="Advanced Life Support Ambulance">
+                            <span class="ambulance-badge">Advanced</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Advanced Life Support</h5>
+                            <p class="card-text">Staffed by paramedics and critical care specialists trained for life-threatening situations. Equipped for cardiac monitoring, intubation, drug administration, and more. When every second matters, LifeLink brings the ICU to you.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">RS. 2500/km</span>
+                                <span class="region-badge">North Pakistan</span>
+                            </div>
+                            <a href="ambulances.html" class="btn btn-primary w-100 mt-3">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100" data-region="south">
+                    <div class="ambulance-card card">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="ambulance-img" alt="Basic Life Support Ambulance">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Basic Life Support</h5>
+                            <p class="card-text">LifeLink’s BLS ambulances provide timely, essential support for non-critical emergencies. Staffed with trained responders and equipped for CPR, oxygen therapy, and patient stabilization.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">RS. 1500/km</span>
+                                <span class="region-badge">South Pakistan</span>
+                            </div>
+                            <a href="ambulances.html" class="btn btn-primary w-100 mt-3">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200" data-region="east">
+                    <div class="ambulance-card card">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="ambulance-img" alt="Neonatal Ambulance">
+                            <span class="ambulance-badge">Specialized</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Neonatal Ambulance</h5>
+                            <p class="card-text">Equipped with incubators, ventilators, and neonatal specialists for advanced care. We ensure warmth, stability, and expert monitoring every step of the way. Because every heartbeat deserves a gentle start.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">RS. 3000/km</span>
+                                <span class="region-badge">East Pakistan</span>
+                            </div>
+                            <a href="ambulances.html" class="btn btn-primary w-100 mt-3">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-region="west">
+                    <div class="ambulance-card card">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1581595219315-a187dd40c322?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="ambulance-img" alt="Cardiac Care Ambulance">
+                            <span class="ambulance-badge">Advanced</span>
+                        </div>
+                        
+                        <div class="card-body">
+                            <h5 class="card-title">Cardiac Care Ambulance</h5>
+                            <p class="card-text">LifeLink’s cardiac ambulance delivers rapid, specialized care for heart emergencies. Equipped with advanced monitors, defibrillators, and expert cardiac responders. We act fast to stabilize, support, and save lives when seconds count.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">RS.2800/km</span>
+                                <span class="region-badge">West Pakistan</span>
+                            </div>
+                            <a href="ambulances.html" class="btn btn-primary w-100 mt-3">View Details</a>
+                        </div>  
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200" data-region="south">
+                    <div class="ambulance-card card">
+                        <div class="position-relative">
+                            <img src="https://plus.unsplash.com/premium_photo-1664303503818-a6fab2dcfd91?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YWlyJTIwYW1idWxhbmNlfGVufDB8fDB8fHww" class="ambulance-img" alt="Psychiatric Ambulance">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Psychiatric Ambulance</h5>
+                            <p class="card-text">LifeLink’s psychiatric ambulance service offers safe, discreet transport for mental health emergencies Staffed with trained professionals and equipped for emotional and medical support. We prioritize dignity, calm, and care in every response.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">RS.2000/km</span>
+                                <span class="region-badge">north pakistan</span>
+                            </div>
+                            <a href="ambulances.html" class="btn btn-primary w-100 mt-3">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4" data-aos="fade-up">
+                <a href="ambulances.html" class="btn btn-outline-primary btn-lg">View All Ambulances</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title" data-aos="fade-up">What Our Customers Say</h2>
+            
+            <div class="row">
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="testimonial-card text-center">
+                        <img src="logo.website/iqra.jpeg" alt="Customer" class="testimonial-img">
+                        <h5>Iqra Ikram</h5>
+                        <p class="text-muted">Lahore
+                        </p>
+                        <p>"Their neonatal ambulance was a blessing—my baby received expert care during transport."</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-card text-center">
+                        <img src="logo.website/Esha.jpeg" alt="Customer" class="testimonial-img">
+                        <h5>Esha Yousaf</h5>
+                        <p class="text-muted">Karachi</p>
+                        <p>"The psychiatric ambulance team treated my loved one with dignity and compassion. Thank you, LifeLink!"</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-card text-center">
+                        <img src="logo.website/Alinaa.jpeg" alt="Customer" class="testimonial-img">
+                        <h5>Alina Ashfaq</h5>
+                        <p class="text-muted">Islambad</p>
+                        <p>"Transparent pricing made everything stress-free. No hidden charges, just honest service."</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0" data-aos="fade-up">
+                    <img src="logo.website/logoo.png" alt="Medulance Logo" class="mb-3" style="height: 40px;">
+                    <p>LifeLink is Pakistan's leading emergency medical response service provider with a pan-India network of ambulances and medical professionals.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-4 mb-4 mb-md-0" data-aos="fade-up" data-aos-delay="200">
+                    <div class="footer-links">
+                        <h5>Company</h5>
+                        <ul>
+                            <li><a href="medulance.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="gallery.html">Our gallery</a></li>
+                            <li><a href="ambulances.html">ambulance-types</a></li>
+                            <li><a href="feedback.html">feedback</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="footer-links">
+                        <h5>Contact Info</h5>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-map-marker-alt me-2"></i> 123</li>
+                            <li><i class="fas fa-phone-alt me-2"></i> Emergency: 108</li>
+                            <li><i class="fas fa-phone-alt me-2"></i> Support: +92 12345677</li>
+                            <li><i class="fas fa-envelope me-2"></i> info@LifeLink.com</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright text-center" data-aos="fade-up">
+                <p class="mb-0">&copy; 2025 LifeLink. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Hero Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        // Change slide every 3 seconds
+        setInterval(nextSlide, 3000);
+        
+        // Region Filterx`
+        const regionButtons = document.querySelectorAll('.region-btn');
+        const ambulanceCards = document.querySelectorAll('[data-region]');
+        
+        regionButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Update active button
+                regionButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                const region = button.getAttribute('data-region');
+                
+                // Filter cards
+                ambulanceCards.forEach(card => {
+                    if (region === 'all' || card.getAttribute('data-region') === region) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

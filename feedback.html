@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Medulance | Emergency Medical Services</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #6c757d;
+            --accent-color: #dc3545;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-color);
+        }
+        
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand img {
+            height: 40px;
+        }
+        
+        .hero-section {
+          background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url("https://media.istockphoto.com/id/2191184175/photo/healthcare-professionals-walking-to-their-examination-rooms-reception-desk-icu-units-in-a.webp?a=1&b=1&s=612x612&w=0&k=20&c=-XMHhSSewAQuUPntd6soWSdVysz7qGVaREY1loE7vQk=") center/cover no-repeat;
+                color: white;
+                padding: 80px 0;
+                position: relative;
+                overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            padding: 10px 25px;
+            font-weight: 600;
+        }
+        
+        .btn-primary:hover {
+            background-color: #c82333;
+            border-color: #bd2130;
+        }
+        
+        .hero-image {
+            position: relative;
+            z-index: 1;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .feedback-section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        .feedback-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin: 0 auto;
+            max-width: 800px;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .form-control, .form-select {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .rating-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .rating-title {
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .rating-stars {
+            display: inline-block;
+            direction: rtl; /* Reverse for hover effect */
+        }
+        
+        .rating-stars input {
+            display: none;
+        }
+        
+        .rating-stars label {
+            font-size: 2rem;
+            color: #ddd;
+            padding: 0 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .rating-stars input:checked ~ label,
+        .rating-stars label:hover,
+        .rating-stars label:hover ~ label {
+            color: #ffc107;
+        }
+        
+        .rating-stars input:checked + label {
+            color: #ffc107;
+            transform: scale(1.2);
+        }
+        
+        .btn-submit {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .btn-submit:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
+        }
+        
+        .btn-submit:disabled {
+            background-color: var(--secondary-color);
+            transform: none;
+            cursor: not-allowed;
+        }
+        
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background-color: #d4edda;
+            color: #155724;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .success-message i {
+            font-size: 3rem;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-links h5 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h5:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+        }
+        
+        .invalid-feedback {
+            display: none;
+            color: #dc3545;
+            font-size: 0.875em;
+            margin-top: 5px;
+        }
+        
+        .is-invalid {
+            border-color: #dc3545 !important;
+        }
+        
+        .is-invalid:focus {
+            box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25) !important;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0;
+            }
+            
+            .feedback-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+   <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="logo.website/logoo.png" alt="LifeLink Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About Us</a>
+                        </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gallery.html">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ambulances.html">Ambulance Types</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="feedback.html">Feedback</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="sitemap.html">Sitemap</a>
+                    </li>
+                <div class="ms-lg-3 mt-3 mt-lg-0">
+                    <a href="ambulances.html" class="btn btn-primary">Book Now</a>
+                </div>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Emergency Medical Services at Your Fingertips</h1>
+                        <p class="hero-subtitle">Fast, reliable ambulance services when you need them most. Our network of eAmbulances ensures quick response times across regions.</p>
+                        <a href="#" class="btn btn-primary">Book Ambulance Now</a>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <img src="logo.website/ambulance logo.png" alt="Ambulance" class="img-fluid hero-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section class="feedback-section">
+        <div class="container">
+            <h2 class="text-center section-title" data-aos="fade-up">We Value Your Opinion</h2>
+            
+            <div class="feedback-card" data-aos="fade-up" data-aos-delay="100">
+                <form id="feedbackForm">
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            <label for="name" class="form-label">Your Name (Optional)</label>
+                            <input type="text" class="form-control" id="name" placeholder="Enter your name">
+                            <div class="invalid-feedback" id="nameFeedback"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Email Address (Optional)</label>
+                            <input type="email" class="form-control" id="email" placeholder="Enter your email">
+                            <div class="invalid-feedback" id="emailFeedback"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="feedbackType" class="form-label">Feedback Type</label>
+                        <select class="form-select" id="feedbackType">
+                            <option value="general">General Feedback</option>
+                            <option value="service">Service Experience</option>
+                            <option value="suggestion">Suggestion</option>
+                            <option value="complaint">Complaint</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Your Feedback <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="message" placeholder="Please share your experience or suggestions..." required></textarea>
+                        <div class="invalid-feedback" id="messageFeedback">Please provide your feedback.</div>
+                    </div>
+                    
+                    <!-- Rating System -->
+                    <div class="rating-container">
+                        <div class="rating-title">How would you rate your experience?</div>
+                        <div class="rating-stars">
+                            <input type="radio" id="star5" name="rating" value="5">
+                            <label for="star5" title="Excellent">★</label>
+                            <input type="radio" id="star4" name="rating" value="4">
+                            <label for="star4" title="Good">★</label>
+                            <input type="radio" id="star3" name="rating" value="3">
+                            <label for="star3" title="Average">★</label>
+                            <input type="radio" id="star2" name="rating" value="2">
+                            <label for="star2" title="Poor">★</label>
+                            <input type="radio" id="star1" name="rating" value="1">
+                            <label for="star1" title="Very Poor">★</label>
+                        </div>
+                        <div class="invalid-feedback" id="ratingFeedback">Please select a rating.</div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-submit" id="submitBtn">
+                        <span id="submitText">Submit Feedback</span>
+                        <span id="spinner" class="spinner-border spinner-border-sm" role="status" aria-hidden="true" style="display: none;"></span>
+                    </button>
+                    
+                    <div class="success-message" id="successMessage">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Thank You for Your Feedback!</h3>
+                        <p>We appreciate you taking the time to share your experience with us.</p>
+                        <button class="btn btn-primary mt-3" id="newFeedbackBtn">Submit New Feedback</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0" data-aos="fade-up">
+                    <img src="logo.website/logoo.png" alt="Medulance Logo" class="mb-3" style="height: 40px;">
+                    <p>LifeLink is Pakistan's leading emergency medical response service provider with a pan-India network of ambulances and medical professionals.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-4 mb-4 mb-md-0" data-aos="fade-up" data-aos-delay="200">
+                    <div class="footer-links">
+                        <h5>Company</h5>
+                        <ul>
+                            <li><a href="medulance.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="gallery.html">Our gallery</a></li>
+                            <li><a href="ambulances.html">Ambulance-types</a></li>
+                            <li><a href="feedback.html">Feedback</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="footer-links">
+                        <h5>Contact Info</h5>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-map-marker-alt me-2"></i> 123</li>
+                            <li><i class="fas fa-phone-alt me-2"></i> Emergency: 108</li>
+                            <li><i class="fas fa-phone-alt me-2"></i> Support: +92 9876543210</li>
+                            <li><i class="fas fa-envelope me-2"></i> info@LifeLink.com</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright text-center" data-aos="fade-up">
+                <p class="mb-0">&copy; 2025 LifeLink. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script>
+        // Initialize AOS animation
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Form validation and submission
+        document.addEventListener('DOMContentLoaded', function() {
+            const feedbackForm = document.getElementById('feedbackForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const submitText = document.getElementById('submitText');
+            const spinner = document.getElementById('spinner');
+            const successMessage = document.getElementById('successMessage');
+            const newFeedbackBtn = document.getElementById('newFeedbackBtn');
+            
+            // Email validation regex
+            const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+            
+            // Reset form and show it again
+            function resetForm() {
+                feedbackForm.style.display = 'block';
+                successMessage.style.display = 'none';
+                feedbackForm.reset();
+                
+                // Reset validation states
+                document.querySelectorAll('.is-invalid').forEach(el => {
+                    el.classList.remove('is-invalid');
+                });
+                document.querySelectorAll('.invalid-feedback').forEach(el => {
+                    el.style.display = 'none';
+                });
+                
+                // Reset rating stars
+                document.querySelectorAll('.rating-stars input').forEach(radio => {
+                    radio.checked = false;
+                });
+            }
+            
+            // Validate individual field
+            function validateField(field, validationFn, errorId, errorMessage) {
+                const isValid = validationFn(field.value);
+                if (!isValid) {
+                    field.classList.add('is-invalid');
+                    const errorElement = document.getElementById(errorId);
+                    errorElement.textContent = errorMessage;
+                    errorElement.style.display = 'block';
+                } else {
+                    field.classList.remove('is-invalid');
+                    document.getElementById(errorId).style.display = 'none';
+                }
+                return isValid;
+            }
+            
+            // Field validation functions
+            function validateName(name) {
+                return true; // Name is optional
+            }
+            
+            function validateEmail(email) {
+                if (!email) return true; // Email is optional
+                return emailRegex.test(email);
+            }
+            
+            function validateMessage(message) {
+                return message.trim().length > 0;
+            }
+            
+            function validateRating() {
+                return document.querySelector('input[name="rating"]:checked') !== null;
+            }
+            
+            // Validate all form fields
+            function validateForm() {
+                let isValid = true;
+                
+                // Validate name (optional)
+                const name = document.getElementById('name');
+                if (!validateField(name, validateName, 'nameFeedback', '')) {
+                    isValid = false;
+                }
+                
+                // Validate email (optional)
+                const email = document.getElementById('email');
+                if (!validateField(email, validateEmail, 'emailFeedback', 'Please enter a valid email address.')) {
+                    isValid = false;
+                }
+                
+                // Validate message (required)
+                const message = document.getElementById('message');
+                if (!validateField(message, validateMessage, 'messageFeedback', 'Please provide your feedback.')) {
+                    isValid = false;
+                }
+                
+                // Validate rating (required)
+                if (!validateRating()) {
+                    document.getElementById('ratingFeedback').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('ratingFeedback').style.display = 'none';
+                }
+                
+                return isValid;
+            }
+            
+            // Real-time validation for fields
+            document.getElementById('name').addEventListener('blur', function() {
+                validateField(this, validateName, 'nameFeedback', '');
+            });
+            
+            document.getElementById('email').addEventListener('blur', function() {
+                validateField(this, validateEmail, 'emailFeedback', 'Please enter a valid email address.');
+            });
+            
+            document.getElementById('message').addEventListener('blur', function() {
+                validateField(this, validateMessage, 'messageFeedback', 'Please provide your feedback.');
+            });
+            
+            document.querySelectorAll('.rating-stars input').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    if (validateRating()) {
+                        document.getElementById('ratingFeedback').style.display = 'none';
+                    }
+                });
+            });
+            
+            // Form submission handler
+            feedbackForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate form
+                if (!validateForm()) {
+                    // Scroll to first error
+                    const firstError = document.querySelector('.is-invalid');
+                    if (firstError) {
+                        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                    return;
+                }
+                
+                // Show loading spinner
+                submitText.textContent = 'Submitting...';
+                spinner.style.display = 'inline-block';
+                submitBtn.disabled = true;
+                
+                // Collect form data
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    type: document.getElementById('feedbackType').value,
+                    message: document.getElementById('message').value,
+                    rating: document.querySelector('input[name="rating"]:checked')?.value || null
+                };
+                
+                // Simulate form submission (replace with actual AJAX call)
+                setTimeout(function() {
+                    // Hide form and show success message
+                    feedbackForm.style.display = 'none';
+                    successMessage.style.display = 'block';
+                    
+                    // Reset form button states
+                    submitText.textContent = 'Submit Feedback';
+                    spinner.style.display = 'none';
+                    
+                    console.log('Form data:', formData); // For debugging
+                    
+                    // In a real implementation, you would use fetch() to send the data to your server
+                    /*
+                    fetch('/api/feedback', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(formData),
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log('Success:', data);
+                        feedbackForm.style.display = 'none';
+                        successMessage.style.display = 'block';
+                    })
+                    .catch((error) => {
+                        console.error('Error:', error);
+                        alert('There was an error submitting your feedback. Please try again.');
+                        submitText.textContent = 'Submit Feedback';
+                        spinner.style.display = 'none';
+                        submitBtn.disabled = false;
+                    });
+                    */
+                }, 1500);
+            });
+            
+            // New feedback button handler
+            newFeedbackBtn.addEventListener('click', resetForm);
+        });
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

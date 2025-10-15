@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Medulance | Emergency Medical Services</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Maps API -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #6c757d;
+            --accent-color: #dc3545;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-color);
+        }
+        
+         .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand img {
+            height: 40px;
+        }
+        
+        .hero-section {
+          background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url("https://media.istockphoto.com/id/2153813386/photo/hospital-teamwork-and-doctors-with-folder-tablet-and-brainstorming-for-healthcare-and.webp?a=1&b=1&s=612x612&w=0&k=20&c=l0MBHeoRSdW2QqYMyRCwS4JT6RdOlDDrdpnzu1uWZW8=") center/cover no-repeat;
+               color: white;
+                padding: 80px 0;
+                position: relative;
+                overflow: hidden;
+}
+
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            padding: 10px 25px;
+            font-weight: 600;
+        }
+        
+        .btn-primary:hover {
+            background-color: #c82333;
+            border-color: #bd2130;
+        }
+        
+        .hero-image {
+            position: relative;
+            z-index: 1;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .contact-section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        .contact-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: 100%;
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .contact-method {
+            margin-bottom: 30px;
+        }
+        
+        .contact-method h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        .contact-info {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .contact-info li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .contact-info i {
+            color: var(--primary-color);
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+        
+        .contact-form {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .form-label .required {
+            color: var(--accent-color);
+        }
+        
+        .form-control {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .invalid-feedback {
+            color: var(--accent-color);
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+        
+        .btn-submit {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .btn-submit:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
+        }
+        
+        .btn-submit:disabled {
+            background-color: var(--secondary-color);
+            transform: none;
+            cursor: not-allowed;
+        }
+        
+        #map {
+            height: 500px;
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .location-btn {
+            margin-top: 15px;
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background-color: #d4edda;
+            color: #155724;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .success-message i {
+            font-size: 3rem;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-links h5 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h5:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0;
+            }
+            
+            .contact-card, .contact-form {
+                padding: 25px;
+            }
+            
+            .contact-method {
+                text-align: center;
+            }
+            
+            .contact-info {
+                display: inline-block;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+   <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="logo.website/logoo.png" alt="LifeLink Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About Us</a>
+                        </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gallery.html">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="ambulances.html">Ambulance Types</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="feedback.html">Feedback</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="contact.html">Contact</a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="sitemap.html">Sitemap</a>
+                    </li>
+                <div class="ms-lg-3 mt-3 mt-lg-0">
+                    <a href="ambulances.html" class="btn btn-primary">Book Now</a>
+                </div>
+                    
+            </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Emergency Medical Services at Your Fingertips</h1>
+                        <p class="hero-subtitle">Fast, reliable ambulance services when you need them most. Our network of eAmbulances ensures quick response times across regions.</p>
+                        <a href="#" class="btn btn-primary">Book Ambulance Now</a>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <img src="logo.website/ambulance logo.png" alt="Ambulance" class="img-fluid hero-image">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <h2 class="text-center section-title" data-aos="fade-up">Get In Touch</h2>
+            
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0" data-aos="fade-up">
+                    <div class="contact-card">
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <h3>Emergency Contacts</h3>
+                            <ul class="contact-info">
+                                <li>
+                                    <i class="fas fa-phone"></i>
+                                    <div>
+                                        <strong>Emergency:</strong><br>
+                                        <a href="tel:108">108</a> (24/7)
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-phone"></i>
+                                    <div>
+                                        <strong>Support:</strong><br>
+                                        <a href="tel:+929876543210">+92 9876543210</a>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-headset"></i>
+                                    <div>
+                                        <strong>Customer Care:</strong><br>
+                                        <a href="tel:+9118001234567">1888-123-4567</a> (9AM-9PM)
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h3>Email Us</h3>
+                            <ul class="contact-info">
+                                <li>
+                                    <i class="fas fa-envelope"></i>
+                                    <div>
+                                        <strong>General Inquiries:</strong><br>
+                                        <a href="mailto:info@medulance.com">info@LifeLink.com</a>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-envelope"></i>
+                                    <div>
+                                        <strong>Support:</strong><br>
+                                        <a href="mailto:support@medulance.com">support@LifeLink.com</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
+                    <div class="contact-form">
+                        <h3 class="mb-4">Send Us a Message</h3>
+                        <form id="contactForm" novalidate>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="name" class="form-label">Your Name <span class="required">*</span></label>
+                                    <input type="text" class="form-control" id="name" required>
+                                    <div class="invalid-feedback">
+                                        Please provide a valid name (2-50 characters, only letters and spaces)
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Email Address <span class="required">*</span></label>
+                                    <input type="email" class="form-control" id="email" required>
+                                    <div class="invalid-feedback">
+                                        Please provide a valid email address (e.g., user@example.com)
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number <span class="required">*</span></label>
+                                <input type="tel" class="form-control" id="phone" required>
+                                <div class="invalid-feedback">
+                                    Please provide a valid Pakistan phone number (e.g.,)
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject <span class="required">*</span></label>
+                                <select class="form-select" id="subject" required>
+                                    <option value="" selected disabled>Select a subject</option>
+                                    <option value="booking">Ambulance Booking</option>
+                                    <option value="service">Service Inquiry</option>
+                                    <option value="feedback">Feedback</option>
+                                    <option value="complaint">Complaint</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <div class="invalid-feedback">
+                                    Please select a subject.
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Your Message <span class="required">*</span></label>
+                                <textarea class="form-control" id="message" required></textarea>
+                                <div class="invalid-feedback">
+                                    Message must be between 10-1000 characters
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-submit">
+                                <span id="submitText">Send Message</span>
+                                <span id="spinner" class="spinner-border spinner-border-sm" role="status" aria-hidden="true" style="display: none;"></span>
+                            </button>
+                            
+                            <div class="success-message" id="successMessage">
+                                <i class="fas fa-check-circle"></i>
+                                <h3>Thank You for Contacting Us!</h3>
+                                <p>We have received your message and will get back to you soon.</p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <br>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0" data-aos="fade-up">
+                    <img src="logo.website/logoo.png" alt="Medulance Logo" class="mb-3" style="height: 40px;">
+                    <p>LifeLink is Pakistan's leading emergency medical response service provider with a pan-India network of ambulances and medical professionals.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-4 mb-4 mb-md-0" data-aos="fade-up" data-aos-delay="200">
+                    <div class="footer-links">
+                        <h5>Company</h5>
+                        <ul>
+                            <li><a href="medulance.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="gallery.html">Our gallery</a></li>
+                            <li><a href="ambulances.html">ambulance-types</a></li>
+                            <li><a href="feedback.html">feedback</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="footer-links">
+                        <h5>Contact Info</h5>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-map-marker-alt me-2"></i> 123 </li>
+                            <li><i class="fas fa-phone-alt me-2"></i> Emergency: 108</li>
+                            <li><i class="fas fa-phone-alt me-2"></i> Support: +92 9876543210</li>
+                            <li><i class="fas fa-envelope me-2"></i> info@LifeLink.com</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright text-center" data-aos="fade-up">
+                <p class="mb-0">&copy; 2025 LifeLink. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS animation
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Global map variable
+        let map;
+        let userMarker;
+        
+        // Initialize Google Map
+        function initMap() {
+            // Default to Pakistan coordinates if geolocation not available
+            const defaultLocation = { lat: 30.3753, lng: 69.3451 };
+            
+            map = new google.maps.Map(document.getElementById("map"), {
+                zoom: 6,
+                center: defaultLocation,
+                styles: [
+                    {
+                        "featureType": "administrative",
+                        "elementType": "labels.text.fill",
+                        "stylers": [
+                            { "color": "#444444" }
+                        ]
+                    },
+                    {
+                        "featureType": "landscape",
+                        "elementType": "all",
+                        "stylers": [
+                            { "color": "#f2f2f2" }
+                        ]
+                    },
+                    {
+                        "featureType": "poi",
+                        "elementType": "all",
+                        "stylers": [
+                            { "visibility": "off" }
+                        ]
+                    },
+                    {
+                        "featureType": "road",
+                        "elementType": "all",
+                        "stylers": [
+                            { "saturation": -100 },
+                            { "lightness": 45 }
+                        ]
+                    },
+                    {
+                        "featureType": "water",
+                        "elementType": "all",
+                        "stylers": [
+                            { "color": "#0d6efd" },
+                            { "visibility": "on" }
+                        ]
+                    }
+                ]
+            });
+            
+            // Add button event listener
+            document.getElementById('locateMeBtn').addEventListener('click', locateUser);
+        }
+        
+        // Locate user function
+        function locateUser() {
+            const btn = document.getElementById('locateMeBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Locating...';
+            
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        // Success callback
+                        const userLocation = {
+                            lat: position.coords.latitude,
+                            lng: position.coords.longitude
+                        };
+                        
+                        // Center map on user's location
+                        map.setCenter(userLocation);
+                        map.setZoom(15);
+                        
+                        // Remove previous marker if exists
+                        if (userMarker) {
+                            userMarker.setMap(null);
+                        }
+                        
+                        // Add new marker for user's location
+                        userMarker = new google.maps.Marker({
+                            position: userLocation,
+                            map: map,
+                            title: "Your Current Location",
+                            icon: {
+                                path: google.maps.SymbolPath.CIRCLE,
+                                fillColor: '#dc3545',
+                                fillOpacity: 1,
+                                strokeColor: '#ffffff',
+                                strokeWeight: 2,
+                                scale: 8
+                            }
+                        });
+                        
+                        // Add info window
+                        const infowindow = new google.maps.InfoWindow({
+                            content: `<div style="padding:10px;">
+                                <h5 style="color:var(--primary-color);margin-bottom:5px;">Your Location</h5>
+                                <p>Latitude: ${userLocation.lat.toFixed(6)}</p>
+                                <p>Longitude: ${userLocation.lng.toFixed(6)}</p>
+                            </div>`
+                        });
+                        
+                        userMarker.addListener("click", () => {
+                            infowindow.open(map, userMarker);
+                        });
+                        
+                        // Open info window automatically
+                        infowindow.open(map, userMarker);
+                        
+                        btn.disabled = false;
+                        btn.innerHTML = '<i class="fas fa-map-marker-alt"></i> Update My Location';
+                    },
+                    function(error) {
+                        // Error callback
+                        console.error("Geolocation error:", error);
+                        alert("Unable to retrieve your location. Please ensure location services are enabled.");
+                        
+                        btn.disabled = false;
+                        btn.innerHTML = '<i class="fas fa-map-marker-alt"></i> Show My Current Location';
+                    },
+                    {
+                        enableHighAccuracy: true,
+                        timeout: 5000,
+                        maximumAge: 0
+                    }
+                );
+            } else {
+                alert("Geolocation is not supported by this browser.");
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-map-marker-alt"></i> Show My Current Location';
+            }
+        }
+        
+        // Form validation with enhanced regex patterns
+        (function() {
+            'use strict';
+            
+            const form = document.getElementById('contactForm');
+            
+            // Regular expressions for validation
+            const nameRegex = /^[a-zA-Z\u00C0-\u017F\s'-]{2,50}$/;
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            const phoneRegex = /^(\+92|0)[1-9][0-9]{9}$/;
+            const messageRegex = /^[\w\W\s]{10,1000}$/;
+            
+            form.addEventListener('submit', function(event) {
+                if (!form.checkValidity() || !validateForm()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                } else {
+                    // Show loading spinner
+                    const submitBtn = document.getElementById('submitText');
+                    const spinner = document.getElementById('spinner');
+                    
+                    submitBtn.textContent = 'Sending...';
+                    spinner.style.display = 'inline-block';
+                    
+                    // Simulate form submission
+                    setTimeout(function() {
+                        form.style.display = 'none';
+                        document.getElementById('successMessage').style.display = 'block';
+                    }, 1500);
+                }
+                
+                form.classList.add('was-validated');
+            }, false);
+            
+            function validateForm() {
+                let isValid = true;
+                
+                // Validate name
+                const name = document.getElementById('name');
+                if (!nameRegex.test(name.value.trim())) {
+                    name.classList.add('is-invalid');
+                    name.nextElementSibling.textContent = 'Please provide a valid name (2-50 characters, only letters and spaces)';
+                    isValid = false;
+                } else {
+                    name.classList.remove('is-invalid');
+                }
+                
+                // Validate email
+                const email = document.getElementById('email');
+                if (!emailRegex.test(email.value.trim())) {
+                    email.classList.add('is-invalid');
+                    email.nextElementSibling.textContent = 'Please provide a valid email address (e.g., user@example.com)';
+                    isValid = false;
+                } else {
+                    email.classList.remove('is-invalid');
+                }
+                
+                // Validate phone
+                const phone = document.getElementById('phone');
+                if (!phoneRegex.test(phone.value.trim())) {
+                    phone.classList.add('is-invalid');
+                    phone.nextElementSibling.textContent = 'Please provide a valid Pakistan phone number (e.g., 03001234567 or +923001234567)';
+                    isValid = false;
+                } else {
+                    phone.classList.remove('is-invalid');
+                }
+                
+                // Validate subject
+                const subject = document.getElementById('subject');
+                if (subject.value === "") {
+                    subject.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    subject.classList.remove('is-invalid');
+                }
+                
+                // Validate message
+                const message = document.getElementById('message');
+                if (!messageRegex.test(message.value.trim())) {
+                    message.classList.add('is-invalid');
+                    message.nextElementSibling.textContent = 'Message must be between 10-1000 characters';
+                    isValid = false;
+                } else {
+                    message.classList.remove('is-invalid');
+                }
+                
+                return isValid;
+            }
+            
+            // Real-time validation
+            document.getElementById('name').addEventListener('input', function() {
+                if (nameRegex.test(this.value.trim())) {
+                    this.classList.remove('is-invalid');
+                } else {
+                    this.classList.add('is-invalid');
+                    this.nextElementSibling.textContent = 'Please provide a valid name (2-50 characters, only letters and spaces)';
+                }
+            });
+            
+            document.getElementById('email').addEventListener('input', function() {
+                if (emailRegex.test(this.value.trim())) {
+                    this.classList.remove('is-invalid');
+                } else {
+                    this.classList.add('is-invalid');
+                    this.nextElementSibling.textContent = 'Please provide a valid email address (e.g., user@example.com)';
+                }
+            });
+            
+            document.getElementById('phone').addEventListener('input', function() {
+                if (phoneRegex.test(this.value.trim())) {
+                    this.classList.remove('is-invalid');
+                } else {
+                    this.classList.add('is-invalid');
+                    this.nextElementSibling.textContent = 'Please provide a valid Pakistan phone number (e.g., 03001234567 or +923001234567)';
+                }
+            });
+            
+            document.getElementById('subject').addEventListener('change', function() {
+                if (this.value !== "") {
+                    this.classList.remove('is-invalid');
+                } else {
+                    this.classList.add('is-invalid');
+                }
+            });
+            
+            document.getElementById('message').addEventListener('input', function() {
+                if (messageRegex.test(this.value.trim())) {
+                    this.classList.remove('is-invalid');
+                } else {
+                    this.classList.add('is-invalid');
+                    this.nextElementSibling.textContent = 'Message must be between 10-1000 characters';
+                }
+            });
+        })();
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
